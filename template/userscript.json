@@ -1,0 +1,8 @@
+{
+  "name": "kw-starter",
+  "namespace": "https://example.org/kw-starter",
+  "description": "Toggle a reading highlight on the article",
+  "match": ["https://example.com/*"],
+  "grant": ["none"],
+  "run-at": "document-idle"
+}

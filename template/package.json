@@ -1,0 +1,17 @@
+{
+  "name": "kw-starter",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "kw-userscript-harness dev",
+    "review": "kw-userscript-harness review",
+    "resume": "kw-userscript-harness resume",
+    "status": "kw-userscript-harness status",
+    "stop": "kw-userscript-harness stop",
+    "build": "kw-userscript-harness build",
+    "test": "kw-userscript-harness test",
+    "release": "kw-userscript-harness release"
+  },
+  "devDependencies": {}
+}
