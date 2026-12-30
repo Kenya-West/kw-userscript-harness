@@ -6,7 +6,21 @@ The first release creates new projects. It targets Chromium with Tampermonkey an
 
 ## Quick start
 
-Install Bun 1.3.5 or newer and Node.js 22 or newer. The first browser run downloads Playwright Chromium and Tampermonkey. The command needs a graphical desktop for live development.
+Install Bun 1.3.5 or newer and Node.js 22 or newer. The first browser run downloads Playwright Chromium and Tampermonkey. Live development needs a graphical desktop.
+
+**Install from the [v0.1.0 release](https://github.com/Kenya-West/kw-userscript-harness/releases/tag/v0.1.0).** Start in a new empty parent folder. These PowerShell commands use the tested package directly while npm registry publication is pending.
+
+```powershell
+$package = 'https://github.com/Kenya-West/kw-userscript-harness/releases/download/v0.1.0/kw-userscript-harness-0.1.0.tgz'
+bun add --dev $package
+bun run kw-userscript-harness create my-userscript
+Set-Location my-userscript
+bun pm pkg set "devDependencies.kw-userscript-harness=$package"
+bun install
+bun run dev
+```
+
+Once the package is on npm, you can use the shorter registry workflow.
 
 ```sh
 bunx kw-userscript-harness create my-userscript
