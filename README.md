@@ -8,30 +8,20 @@ The first release creates new projects. It targets Chromium with Tampermonkey an
 
 Install Bun 1.3.5 or newer and Node.js 22 or newer. The first browser run downloads Playwright Chromium and Tampermonkey. Live development needs a graphical desktop.
 
-**Install from the [v0.1.0 release](https://github.com/Kenya-West/kw-userscript-harness/releases/tag/v0.1.0).** Start in a new empty parent folder. These PowerShell commands use the tested package directly while npm registry publication is pending.
-
-```powershell
-$package = 'https://github.com/Kenya-West/kw-userscript-harness/releases/download/v0.1.0/kw-userscript-harness-0.1.0.tgz'
-bun add --dev $package
-bun run kw-userscript-harness create my-userscript
-Set-Location my-userscript
-bun pm pkg set "devDependencies.kw-userscript-harness=$package"
-bun install
-bun run dev
-```
-
-Once the package is on npm, you can use the shorter registry workflow.
+Create a project with [kw-userscript-harness on npm](https://www.npmjs.com/package/kw-userscript-harness). Run these commands from the folder where you want to create `my-userscript`.
 
 ```sh
-bunx kw-userscript-harness create my-userscript
+bun x kw-userscript-harness create my-userscript
 cd my-userscript
 bun install
 bun run dev
 ```
 
-For a local package before npm publication, see [Testing a packed copy](#testing-a-packed-copy).
+The generator pins the harness version in the new project's `devDependencies`. The development command opens the example in Chromium.
 
-1. Open the generated `AGENTS.md` with your agent. Set your script's name, unique namespace, description, exact URL matches, grants and license in `userscript.json`. Metadata keys omit the leading `@`. Arrays repeat a directive. Use a numeric dotted version in `package.json`.
+## Customize your userscript
+
+1. Stop the example with `bun run stop` in a second terminal. Open the generated `AGENTS.md` with your agent. Set your script's name, unique namespace, description, exact URL matches, grants and license in `userscript.json`. Metadata keys omit the leading `@`. Arrays repeat a directive. Use a numeric dotted version in `package.json`.
 2. Replace `src/index.ts`. Use relative imports for local modules. Launch a concrete matching URL with `bun run dev https://example.com/` when the first match contains wildcards. Sign in yourself if the target needs an account.
 3. Leave the development terminal open. On a successful change the harness updates the installed script and reloads its tab. Run the commands below from a second terminal. An agent with short-lived shells can call `bun run dev --once` at startup and after edits.
 4. When a change is ready, ask the agent to hand over the tab. Reproduce the issue and leave the page as it is. After inspecting the page the agent can resume and apply the latest edit.
@@ -119,4 +109,4 @@ node tests/packed.mjs kw-userscript-harness-0.1.0.tgz
 
 Set `KW_LIVE_TEST=1` for the additional live test against Example Domain. This opens a visible test browser and exercises review, resume, restart and installation of the production file.
 
-To create a project before registry publication, install the tarball in an empty parent directory with `bun add /absolute/path/to/kw-userscript-harness-0.1.0.tgz`. Run `bun run kw-userscript-harness create my-userscript`. In the generated project's `package.json`, point the harness dependency at the same tarball using a `file:` path. Then run `bun install` and `bun run dev` in that project.
+To test a local build or a [GitHub release](https://github.com/Kenya-West/kw-userscript-harness/releases), install the tarball in an empty parent directory with `bun add /absolute/path/to/kw-userscript-harness-0.1.0.tgz`. Run `bun run kw-userscript-harness create my-userscript`. In the generated project's `package.json`, point the harness dependency at the same tarball using a `file:` path. Then run `bun install` and `bun run dev` in that project.
